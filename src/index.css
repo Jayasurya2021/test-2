@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-navy-950: #041220;
+  --color-navy-900: #071e34;
+  --color-navy-800: #0b2944;
+  --color-teal-950: #031e24;
+  --color-gold-accent: #d4af37;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, blockquote {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Exact user-provided seamless vector background pattern */
+.bg-sacred-light {
+  background-color: #ffffff;
+  background-image: url("./assets/images/vector-bg-light.png");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 960px auto;
+}
+
+.bg-sacred-dark {
+  background-color: #07223a;
+  background-image: url("./assets/images/vector-bg-dark.png");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 960px auto;
+}
+
+/* Smooth page & component animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menuCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auraFloat {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.025) translateY(-4px);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-in {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-menu-card {
+  animation: menuCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-aura-float {
+  animation: auraFloat 9s ease-in-out infinite;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal utility */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-base[data-direction="left"] {
+  transform: translateX(-24px);
+}
+
+.reveal-base[data-direction="right"] {
+  transform: translateX(24px);
+}
+
+.reveal-base[data-direction="scale"] {
+  transform: scale(0.96);
+}
+
+.reveal-base.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-menu-card,
+  .animate-aura-float,
+  .animate-modal-pop {
+    animation: none !important;
+  }
+  .reveal-base,
+  .reveal-base[data-direction="left"],
+  .reveal-base[data-direction="right"],
+  .reveal-base[data-direction="scale"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
